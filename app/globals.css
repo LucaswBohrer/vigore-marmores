@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+/*
+  Paleta — método @jorgedaweb (proporção áurea) a partir do dourado real do logo.
+  principal #C08040 (dourado amostrado do logo) = H 30,0° · S 66,7% · V 75,3%
+  claro:  S 61,8% · V 81%        = #CF8F4F → dourado vivo (interativo)
+  escuro: V × 0,382 = 28,8%       = #493118 → marrom de veio profundo
+  destaque calculado: H −137,5° = 252,5° · V 95% = #7251F2 (violeta)
+    → DESVIO documentado, não usado: destruiria a identidade dourado +
+    verde-petróleo do logo. Destaque = o verde-petróleo real do logo
+    #0A3D4A sobre o off-white quente da pedra #F5EFE4.
+*/
+@theme {
+  --color-dourado: #c08040;
+  --color-dourado-vivo: #cf8f4f;
+  --color-veio: #493118;
+  --color-petroleo: #0a3d4a;
+  --color-petroleo-fundo: #062830;
+  --color-pedra: #f5efe4;
+  --color-pedra-2: #ece2d0;
+  --color-grafite: #2b2620;
+  --color-poeira: #7a6f5f;
+  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-corpo: var(--font-public), system-ui, sans-serif;
+  --font-mono: var(--font-plex), ui-monospace, monospace;
+}
+
+html { scroll-behavior: smooth; }
+section[id] { scroll-margin-top: 72px; }
+body {
+  background: var(--color-pedra);
+  color: var(--color-grafite);
+  font-family: var(--font-corpo);
+  overflow-x: clip;
+}
+::selection { background: var(--color-dourado-vivo); color: var(--color-petroleo-fundo); }
+
+/* veio de pedra: linhas orgânicas finas sobre a chapa clara */
+.veios {
+  background-image:
+    radial-gradient(ellipse 90% 55% at 18% 8%, rgba(192,128,64,.14), transparent 60%),
+    radial-gradient(ellipse 70% 45% at 88% 92%, rgba(10,61,74,.10), transparent 60%);
+}
+/* grão de pedra escovada */
+.grao {
+  background-image:
+    radial-gradient(rgba(245,239,228,.06) 1px, transparent 1.4px),
+    radial-gradient(rgba(207,143,79,.07) 1px, transparent 1.4px);
+  background-size: 20px 20px, 32px 32px;
+  background-position: 0 0, 8px 12px;
+}
+@keyframes brilho-corte {
+  0% { transform: translateX(-120%) skewX(-18deg); }
+  100% { transform: translateX(240%) skewX(-18deg); }
+}
+.brilho-corte { animation: brilho-corte 5.5s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .brilho-corte { animation: none; }
+}
